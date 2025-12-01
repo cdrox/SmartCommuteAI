@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartCommuteAI – Transport Optimization</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script defer src="/static/app.js"></script>
+</head>
+<body>
+    <header>
+        <h1>SmartCommuteAI</h1>
+        <p>AI-powered Employee Transport Optimization Dashboard</p>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>No-Show Prediction Engine</h2>
+            <p class="subtitle">
+                Uses attendance, weather, shift patterns & distance to estimate probability of no-show.
+            </p>
+
+            <div class="form-grid">
+                <div class="field">
+                    <label>Attendance Rate (0.0 - 1.0)</label>
+                    <input id="attendance" type="number" step="0.01" min="0" max="1" value="0.9">
+                </div>
+
+                <div class="field">
+                    <label>Shift Time (Hour)</label>
+                    <select id="shift">
+                        <option value="6">6 AM</option>
+                        <option value="14">2 PM</option>
+                        <option value="22">10 PM</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Weather</label>
+                    <select id="weather">
+                        <option value="0">Clear</option>
+                        <option value="1">Rain</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Distance from Office (km)</label>
+                    <input id="distance" type="number" step="0.1" min="0" value="10">
+                </div>
+
+                <div class="field">
+                    <label>Gender</label>
+                    <select id="gender">
+                        <option value="0">Male</option>
+                        <option value="1">Female</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn" onclick="predict()">Predict No-Show Risk</button>
+
+            <div id="result_card" class="result-card hidden">
+                <h3>Prediction Result</h3>
+                <p id="result_text"></p>
+                <p id="result_message" class="tag"></p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Dynamic Cab Pooling & Route Optimization</h2>
+            <p class="subtitle">
+                Simulates AI-based cab pooling, gender-aware routing & travel distance limits.
+            </p>
+
+            <button class="btn secondary" onclick="optimizeRoute()">Simulate Route Optimization</button>
+
+            <div id="route_output" class="routes"></div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <small>SmartCommuteAI – Prototype for AI-driven Employee Transport Optimization</small>
+    </footer>
+</body>
+</html>
